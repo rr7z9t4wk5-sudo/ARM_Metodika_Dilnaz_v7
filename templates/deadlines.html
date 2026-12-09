@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_macros.html" import export_buttons %}
+{% block content %}
+<div class="surface">
+  <div class="surface-head">
+    <h2>Әзірлеу және бекіту мерзімдері</h2>
+    {{ export_buttons('bekitu_merzimi') }}
+  </div>
+  <div class="entry-drawer">
+    <form method="post" class="form-row">
+      <input type="hidden" name="action" value="add">
+      <div class="f-box" style="grid-column:span 2;"><label>Құжат атауы</label><input type="text" name="kuzen_atauy" required></div>
+      <div class="f-box"><label>Материал</label><select name="material_id"><option value="">— Таңдау —</option>{% for mt in mats %}<option value="{{ mt.id }}">{{ mt.atauy }}</option>{% endfor %}</select></div>
+      <div class="f-box"><label>Пән</label><select name="pan_id">{% for s in subjects %}<option value="{{ s.id }}">{{ s.atauy }}</option>{% endfor %}</select></div>
+      <div class="f-box"><label>Жауапты</label><select name="zhauapty_id">{% for pr in preps %}<option value="{{ pr.id }}">{{ pr.aty_zhoni }}</option>{% endfor %}</select></div>
+      <div class="f-box"><label>Әзірлеу басталуы</label><input type="date" name="azirleu_bastau" value="2026-12-01" required></div>
+      <div class="f-box"><label>Әзірлеу аяқталуы</label><input type="date" name="azirleu_ayaqtalu" value="2026-12-15" required></div>
+      <div class="f-box"><label>Кафедра бекітуі</label><input type="date" name="kafedra_bekitu_merzim" value="2026-12-20" required></div>
+      <div class="f-box"><label>Факультет бекітуі</label><input type="date" name="fakultet_bekitu_merzim" value="2026-12-27" required></div>
+      <div class="f-box"><label>Күйі</label><select name="bekitu_kuii"><option>Мерзімі жақындады</option><option>Бекітілуде</option><option>Кешіктірілді</option><option>Бекітілді</option></select></div>
+      <div><button type="submit" class="btn btn-teal">+ Қосу</button></div>
+    </form>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Құжат / Пән</th><th>Әзірлеу</th><th>Кафедра</th><th>Факультет</th><th>Нақты</th><th>Күйі</th><th>Әрекет</th></tr></thead>
+      <tbody>
+        {% for d in deadlines %}
+        <tr>
+          <td><strong>{{ d.kuzen_atauy }}</strong><br><span style="font-size:11.5px;color:#75888a;">{{ d.pan_aty or "—" }} • {{ d.zhauapty_aty or "—" }}</span></td>
+          <td>{{ d.azirleu_bastau }} — {{ d.azirleu_ayaqtalu }}</td>
+          <td><strong>{{ d.kafedra_bekitu_merzim }}</strong></td>
+          <td>{{ d.fakultet_bekitu_merzim }}</td>
+          <td>{{ d.fakt_bekitilgen_kuni or "—" }}</td>
+          <td><span class="pill {% if d.bekitu_kuii == 'Бекітілді' %}pill-ok{% elif d.bekitu_kuii == 'Бекітілуде' %}pill-teal{% else %}pill-ochre{% endif %}">{{ d.bekitu_kuii }}</span></td>
+          <td>
+            {% if d.bekitu_kuii != 'Бекітілді' %}
+            <form method="post" style="display:inline;"><input type="hidden" name="action" value="approve"><input type="hidden" name="dl_id" value="{{ d.id }}"><button type="submit" class="btn btn-sage btn-sm">Бекіту</button></form>
+            {% endif %}
+            <form method="post" style="display:inline;"><input type="hidden" name="action" value="delete"><input type="hidden" name="dl_id" value="{{ d.id }}"><button type="submit" class="btn btn-soft btn-sm">Өшіру</button></form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "kafedra_id": 1,
+    "kody": "IS-301",
+    "atauy": "Жүйелік талдау және шешім қабылдау теориясы",
+    "kredit": 5,
+    "semestr": 1,
+    "oku_zhyly": "2026-2027"
+  },
+  {
+    "id": 2,
+    "kafedra_id": 1,
+    "kody": "IS-305",
+    "atauy": "Ақпараттық жүйелерді жобалау және сәулет",
+    "kredit": 6,
+    "semestr": 1,
+    "oku_zhyly": "2026-2027"
+  },
+  {
+    "id": 3,
+    "kafedra_id": 1,
+    "kody": "DB-202",
+    "atauy": "Деректер базасын басқару жүйелері (MS Access / SQL)",
+    "kredit": 5,
+    "semestr": 1,
+    "oku_zhyly": "2026-2027"
+  },
+  {
+    "id": 4,
+    "kafedra_id": 2,
+    "kody": "NET-204",
+    "atauy": "Компьютерлік желілер және ақпараттық қауіпсіздік",
+    "kredit": 5,
+    "semestr": 2,
+    "oku_zhyly": "2026-2027"
+  },
+  {
+    "id": 5,
+    "kafedra_id": 2,
+    "kody": "MOB-310",
+    "atauy": "Мобильді және кросс-платформалық қосымшалар",
+    "kredit": 5,
+    "semestr": 2,
+    "oku_zhyly": "2026-2027"
+  }
+]

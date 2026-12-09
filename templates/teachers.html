@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import export_buttons %}
+{% block content %}
+<div class="surface">
+  <div class="surface-head">
+    <h2>Оқытушылар кестесі</h2>
+    {{ export_buttons('oqytushylar') }}
+  </div>
+  <div class="entry-drawer">
+    <form method="post" class="form-row">
+      <input type="hidden" name="action" value="add">
+      <div class="f-box"><label>Кафедра</label><select name="kafedra_id">{% for d in deps %}<option value="{{ d.id }}">{{ d.atauy }}</option>{% endfor %}</select></div>
+      <div class="f-box"><label>Аты-жөні</label><input type="text" name="aty_zhoni" required></div>
+      <div class="f-box"><label>Лауазымы</label><input type="text" name="lauazymy" value="Оқытушы" required></div>
+      <div class="f-box"><label>Ғылыми дәрежесі</label><input type="text" name="gylymi_darezhe" value="Магистр" required></div>
+      <div class="f-box"><label>Email</label><input type="email" name="email" required></div>
+      <div class="f-box"><label>Жүктеме (сағ)</label><input type="number" name="zhukteme_sagat" value="600"></div>
+      <div><button type="submit" class="btn btn-teal">+ Қосу</button></div>
+    </form>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Аты-жөні</th><th>Лауазымы / Дәрежесі</th><th>Кафедра</th><th>Email</th><th>Жүктеме</th><th>Әрекет</th></tr></thead>
+      <tbody>
+        {% for p in preps %}
+        <tr>
+          <td>{{ p.id }}</td><td><strong>{{ p.aty_zhoni }}</strong></td><td>{{ p.lauazymy }} • {{ p.gylymi_darezhe }}</td><td>{{ p.kafedra_aty or "—" }}</td><td>{{ p.email }}</td><td>{{ p.zhukteme_sagat }} сағ</td>
+          <td><form method="post"><input type="hidden" name="action" value="delete"><input type="hidden" name="prep_id" value="{{ p.id }}"><button type="submit" class="btn btn-soft btn-sm">Өшіру</button></form></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,350 @@
+{
+  "updated_at": "2026-12-09 11:19:58",
+  "tables": {
+    "kafedralar": [
+      {
+        "id": 1,
+        "kody": "KAF-IS",
+        "atauy": "Ақпараттық жүйелер кафедрасы",
+        "fakultet": "Ақпараттық технологиялар және инженерия факультеті",
+        "mengerushisi": "Сәрсенов Н.А."
+      },
+      {
+        "id": 2,
+        "kody": "KAF-NT",
+        "atauy": "Компьютерлік желілер және қауіпсіздік кафедрасы",
+        "fakultet": "Ақпараттық технологиялар және инженерия факультеті",
+        "mengerushisi": "Қасымов Е.Т."
+      }
+    ],
+    "oqytushylar": [
+      {
+        "id": 1,
+        "kafedra_id": 1,
+        "aty_zhoni": "Амангельдиева Дильназ",
+        "lauazymy": "Әдістемелік жұмысқа жауапты / Оқытушы",
+        "gylymi_darezhe": "Ақпараттық жүйелер магистрі",
+        "email": "d.amangeldieva@aiu.edu.kz",
+        "zhukteme_sagat": 640
+      },
+      {
+        "id": 2,
+        "kafedra_id": 1,
+        "aty_zhoni": "Қасымов Ерлан Талғатұлы",
+        "lauazymy": "Қауымдастырылған профессор",
+        "gylymi_darezhe": "Техника ғылымдарының кандидаты",
+        "email": "e.kasymov@aiu.edu.kz",
+        "zhukteme_sagat": 720
+      },
+      {
+        "id": 3,
+        "kafedra_id": 1,
+        "aty_zhoni": "Нұрланова Әсел Маратқызы",
+        "lauazymy": "Ассистент-профессор",
+        "gylymi_darezhe": "PhD докторы",
+        "email": "a.nurlanova@aiu.edu.kz",
+        "zhukteme_sagat": 610
+      },
+      {
+        "id": 4,
+        "kafedra_id": 2,
+        "aty_zhoni": "Төлегенов Дәурен Серікұлы",
+        "lauazymy": "Оқытушы",
+        "gylymi_darezhe": "Магистр",
+        "email": "d.tolegenov@aiu.edu.kz",
+        "zhukteme_sagat": 560
+      },
+      {
+        "id": 5,
+        "kafedra_id": 2,
+        "aty_zhoni": "Оспанова Мадина Қайратқызы",
+        "lauazymy": "Аға оқытушы",
+        "gylymi_darezhe": "Магистр",
+        "email": "m.ospanova@aiu.edu.kz",
+        "zhukteme_sagat": 600
+      }
+    ],
+    "pander": [
+      {
+        "id": 1,
+        "kafedra_id": 1,
+        "kody": "IS-301",
+        "atauy": "Жүйелік талдау және шешім қабылдау теориясы",
+        "kredit": 5,
+        "semestr": 1,
+        "oku_zhyly": "2026-2027"
+      },
+      {
+        "id": 2,
+        "kafedra_id": 1,
+        "kody": "IS-305",
+        "atauy": "Ақпараттық жүйелерді жобалау және сәулет",
+        "kredit": 6,
+        "semestr": 1,
+        "oku_zhyly": "2026-2027"
+      },
+      {
+        "id": 3,
+        "kafedra_id": 1,
+        "kody": "DB-202",
+        "atauy": "Деректер базасын басқару жүйелері (MS Access / SQL)",
+        "kredit": 5,
+        "semestr": 1,
+        "oku_zhyly": "2026-2027"
+      },
+      {
+        "id": 4,
+        "kafedra_id": 2,
+        "kody": "NET-204",
+        "atauy": "Компьютерлік желілер және ақпараттық қауіпсіздік",
+        "kredit": 5,
+        "semestr": 2,
+        "oku_zhyly": "2026-2027"
+      },
+      {
+        "id": 5,
+        "kafedra_id": 2,
+        "kody": "MOB-310",
+        "atauy": "Мобильді және кросс-платформалық қосымшалар",
+        "kredit": 5,
+        "semestr": 2,
+        "oku_zhyly": "2026-2027"
+      }
+    ],
+    "zhukteme_bolinisi": [
+      {
+        "id": 1,
+        "oqytushy_id": 1,
+        "pan_id": 1,
+        "oku_zhyly": "2026-2027",
+        "top_sany": 2,
+        "dars_sagat": 30,
+        "praktika_sagat": 30,
+        "zerthana_sagat": 30,
+        "zhukteme_turi": "Негізгі"
+      },
+      {
+        "id": 2,
+        "oqytushy_id": 1,
+        "pan_id": 3,
+        "oku_zhyly": "2026-2027",
+        "top_sany": 2,
+        "dars_sagat": 15,
+        "praktika_sagat": 15,
+        "zerthana_sagat": 45,
+        "zhukteme_turi": "Негізгі"
+      },
+      {
+        "id": 3,
+        "oqytushy_id": 2,
+        "pan_id": 2,
+        "oku_zhyly": "2026-2027",
+        "top_sany": 2,
+        "dars_sagat": 30,
+        "praktika_sagat": 30,
+        "zerthana_sagat": 15,
+        "zhukteme_turi": "Негізгі"
+      },
+      {
+        "id": 4,
+        "oqytushy_id": 3,
+        "pan_id": 4,
+        "oku_zhyly": "2026-2027",
+        "top_sany": 2,
+        "dars_sagat": 30,
+        "praktika_sagat": 15,
+        "zerthana_sagat": 30,
+        "zhukteme_turi": "Негізгі"
+      },
+      {
+        "id": 5,
+        "oqytushy_id": 4,
+        "pan_id": 5,
+        "oku_zhyly": "2026-2027",
+        "top_sany": 1,
+        "dars_sagat": 15,
+        "praktika_sagat": 15,
+        "zerthana_sagat": 30,
+        "zhukteme_turi": "Қосымша"
+      }
+    ],
+    "metod_zhospar": [
+      {
+        "id": 1,
+        "kafedra_id": 1,
+        "zhauapty_id": 1,
+        "pan_id": 1,
+        "is_shara_aty": "2026–2027 оқу жылына кафедраның әдістемелік жұмыс жоспарын бекіту",
+        "bagyty": "Жоспарлау және үйлестіру",
+        "oku_zhyly": "2026-2027",
+        "kuzen_merzim": "2026-09-05",
+        "oryndalu_paiyz": 100,
+        "martebesi": "Бекітілді",
+        "eskertpe": "№1 хаттамамен бекітілді"
+      },
+      {
+        "id": 2,
+        "kafedra_id": 1,
+        "zhauapty_id": 1,
+        "pan_id": 3,
+        "is_shara_aty": "Силлабустарды және жұмыс бағдарламаларын білім беру бағдарламасына сәйкестендіру",
+        "bagyty": "Оқу-әдістемелік қамтамасыз ету",
+        "oku_zhyly": "2026-2027",
+        "kuzen_merzim": "2026-12-20",
+        "oryndalu_paiyz": 88,
+        "martebesi": "Орындалуда",
+        "eskertpe": "Амангельдиева Дильназ үйлестіреді"
+      },
+      {
+        "id": 3,
+        "kafedra_id": 1,
+        "zhauapty_id": 2,
+        "pan_id": 2,
+        "is_shara_aty": "Ақпараттық жүйелерді жобалау бойынша оқу құралын рецензиялау",
+        "bagyty": "Әдістемелік басылымдар",
+        "oku_zhyly": "2026-2027",
+        "kuzen_merzim": "2027-01-18",
+        "oryndalu_paiyz": 65,
+        "martebesi": "Орындалуда",
+        "eskertpe": "Кафедра комиссиясында қаралуда"
+      },
+      {
+        "id": 4,
+        "kafedra_id": 2,
+        "zhauapty_id": 3,
+        "pan_id": 4,
+        "is_shara_aty": "Зертханалық практикумдардың әдістемелік нұсқаулықтарына ішкі аудит жүргізу",
+        "bagyty": "Сапаны бақылау және аудит",
+        "oku_zhyly": "2026-2027",
+        "kuzen_merzim": "2026-12-26",
+        "oryndalu_paiyz": 50,
+        "martebesi": "Мерзімі жақындады",
+        "eskertpe": "Тексеру кестесі түзілді"
+      }
+    ],
+    "oku_materialdary": [
+      {
+        "id": 1,
+        "material_turi": "Силлабус",
+        "atauy": "«Жүйелік талдау және шешім қабылдау теориясы» пәнінің силлабусы (2026–2027)",
+        "pan_id": 1,
+        "avtor_id": 1,
+        "til_kuzeni": "Қазақша",
+        "kolemi_bet": 16,
+        "kuzat_nomeri": "КАФ-СИЛ-2026-01",
+        "martebesi": "Бекітілді"
+      },
+      {
+        "id": 2,
+        "material_turi": "Жұмыс бағдарламасы",
+        "atauy": "«Ақпараттық жүйелерді жобалау және сәулет» пәнінің жұмыс бағдарламасы",
+        "pan_id": 2,
+        "avtor_id": 2,
+        "til_kuzeni": "Қазақша",
+        "kolemi_bet": 30,
+        "kuzat_nomeri": "КАФ-РП-2026-03",
+        "martebesi": "Бекітілді"
+      },
+      {
+        "id": 3,
+        "material_turi": "Оқу құралы",
+        "atauy": "«MS Access және SQL негізінде деректер базасын жобалау» оқу құралы",
+        "pan_id": 3,
+        "avtor_id": 1,
+        "til_kuzeni": "Қазақша",
+        "kolemi_bet": 108,
+        "kuzat_nomeri": "КАФ-ОК-2026-07",
+        "martebesi": "Бекітілуде"
+      },
+      {
+        "id": 4,
+        "material_turi": "Әдістемелік нұсқаулық",
+        "atauy": "«Компьютерлік желілерде трафикті талдау» әдістемелік нұсқаулығы",
+        "pan_id": 4,
+        "avtor_id": 3,
+        "til_kuzeni": "Қазақша",
+        "kolemi_bet": 44,
+        "kuzat_nomeri": "КАФ-ӘН-2026-10",
+        "martebesi": "Әзірленуде"
+      },
+      {
+        "id": 5,
+        "material_turi": "Силлабус",
+        "atauy": "«Мобильді және кросс-платформалық қосымшалар» пәнінің силлабусы",
+        "pan_id": 5,
+        "avtor_id": 4,
+        "til_kuzeni": "Қазақша",
+        "kolemi_bet": 15,
+        "kuzat_nomeri": "КАФ-СИЛ-2026-14",
+        "martebesi": "Әзірленуде"
+      }
+    ],
+    "bekitu_merzimi": [
+      {
+        "id": 1,
+        "material_id": 1,
+        "pan_id": 1,
+        "zhauapty_id": 1,
+        "kuzen_atauy": "Силлабус — Жүйелік талдау және шешім қабылдау",
+        "azirleu_bastau": "2026-08-15",
+        "azirleu_ayaqtalu": "2026-08-25",
+        "kafedra_bekitu_merzim": "2026-08-29",
+        "fakultet_bekitu_merzim": "2026-09-02",
+        "fakt_bekitilgen_kuni": "2026-08-28",
+        "bekitu_kuii": "Бекітілді"
+      },
+      {
+        "id": 2,
+        "material_id": 2,
+        "pan_id": 2,
+        "zhauapty_id": 2,
+        "kuzen_atauy": "Жұмыс бағдарламасы — АЖ жобалау және сәулет",
+        "azirleu_bastau": "2026-08-12",
+        "azirleu_ayaqtalu": "2026-08-24",
+        "kafedra_bekitu_merzim": "2026-08-28",
+        "fakultet_bekitu_merzim": "2026-09-01",
+        "fakt_bekitilgen_kuni": "2026-08-27",
+        "bekitu_kuii": "Бекітілді"
+      },
+      {
+        "id": 3,
+        "material_id": 3,
+        "pan_id": 3,
+        "zhauapty_id": 1,
+        "kuzen_atauy": "Оқу құралы — ДББЖ (MS Access / SQL)",
+        "azirleu_bastau": "2026-09-18",
+        "azirleu_ayaqtalu": "2026-12-06",
+        "kafedra_bekitu_merzim": "2026-12-14",
+        "fakultet_bekitu_merzim": "2026-12-21",
+        "fakt_bekitilgen_kuni": "",
+        "bekitu_kuii": "Бекітілуде"
+      },
+      {
+        "id": 4,
+        "material_id": 4,
+        "pan_id": 4,
+        "zhauapty_id": 3,
+        "kuzen_atauy": "Әдістемелік нұсқаулық — Компьютерлік желілер",
+        "azirleu_bastau": "2026-10-05",
+        "azirleu_ayaqtalu": "2026-12-16",
+        "kafedra_bekitu_merzim": "2026-12-22",
+        "fakultet_bekitu_merzim": "2026-12-28",
+        "fakt_bekitilgen_kuni": "",
+        "bekitu_kuii": "Мерзімі жақындады"
+      },
+      {
+        "id": 5,
+        "material_id": 5,
+        "pan_id": 5,
+        "zhauapty_id": 4,
+        "kuzen_atauy": "Силлабус — Мобильді қосымшалар",
+        "azirleu_bastau": "2026-11-12",
+        "azirleu_ayaqtalu": "2026-12-19",
+        "kafedra_bekitu_merzim": "2026-12-24",
+        "fakultet_bekitu_merzim": "2026-12-30",
+        "fakt_bekitilgen_kuni": "",
+        "bekitu_kuii": "Мерзімі жақындады"
+      }
+    ]
+  }
+}

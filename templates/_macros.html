@@ -1,0 +1,9 @@
+{% macro export_buttons(tbl_key) %}
+<div class="export-bar">
+  <a class="btn-exp" href="{{ url_for('export_table', table_name=tbl_key, fmt='xls') }}">Excel (.xls)</a>
+  <a class="btn-exp" href="{{ url_for('export_table', table_name=tbl_key, fmt='csv') }}">CSV</a>
+  <a class="btn-exp" href="{{ url_for('export_table', table_name=tbl_key, fmt='doc') }}">Word (.doc)</a>
+  <a class="btn-exp" href="{{ url_for('export_table', table_name=tbl_key, fmt='json') }}">JSON</a>
+  <a class="btn-exp" href="{{ url_for('export_table', table_name=tbl_key, fmt='print') }}" target="_blank">PDF / Басып шығару</a>
+</div>
+{% endmacro %}

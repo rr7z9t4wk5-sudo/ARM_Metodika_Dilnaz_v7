@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Әдістемелік жұмысқа жауапты — Амангельдиева Дильназ{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if user %}
+<div class="shell">
+  <aside class="rail">
+    <div>
+      <div class="rail-brand">
+        <div class="rail-badge">ӘЖ</div>
+        <div>
+          <div class="rail-title">ӘДІСТЕМЕ АЖО</div>
+          <div class="rail-sub">Амангельдиева Дильназ</div>
+        </div>
+      </div>
+
+      <div class="rail-section">Басты меню</div>
+      <a class="rail-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">Басты бет</a>
+      <a class="rail-link {% if request.endpoint == 'ai_assistant' %}active{% endif %}" href="{{ url_for('ai_assistant') }}">ИИ Ассистент</a>
+
+      <div class="rail-section">Әдістемелік қызмет</div>
+      <a class="rail-link {% if request.endpoint == 'planning' %}active{% endif %}" href="{{ url_for('planning') }}">Әдістемелік жоспар</a>
+      <a class="rail-link {% if request.endpoint == 'materials' %}active{% endif %}" href="{{ url_for('materials') }}">ОӘМ, құралдар, силлабус</a>
+      <a class="rail-link {% if request.endpoint == 'deadlines' %}active{% endif %}" href="{{ url_for('deadlines') }}">Әзірлеу және бекіту мерзімі</a>
+
+      <div class="rail-section">Кестелер & MS Access</div>
+      <a class="rail-link {% if request.endpoint == 'departments' %}active{% endif %}" href="{{ url_for('departments') }}">Кафедралар</a>
+      <a class="rail-link {% if request.endpoint == 'teachers' %}active{% endif %}" href="{{ url_for('teachers') }}">Оқытушылар</a>
+      <a class="rail-link {% if request.endpoint == 'subjects' %}active{% endif %}" href="{{ url_for('subjects') }}">Пәндер</a>
+      <a class="rail-link {% if request.endpoint == 'workload' %}active{% endif %}" href="{{ url_for('workload') }}">Жүктеме бөлінісі</a>
+      <a class="rail-link {% if request.endpoint == 'access_sync' %}active{% endif %}" href="{{ url_for('access_sync') }}">MS Access байланысы</a>
+    </div>
+
+    <div class="rail-footer">
+      <div><strong>{{ user.full_name }}</strong></div>
+      <div style="color:#9db2b0;">Әдістемелік жұмысқа жауапты</div>
+      <a class="rail-logout" href="{{ url_for('logout') }}">Шығу</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="topbar">
+      <span><strong>Кафедраның әдістемелік жұмысына жауапты тұлғаның АЖО</strong></span>
+      <span>Жауапты: <strong>{{ user.full_name }}</strong></span>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="alert-ok">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% else %}
+  {% block login_content %}{% endblock %}
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="surface">
+  <div class="surface-head"><h2>MS Access екіжақты байланысы (Сайт ↔ Access)</h2></div>
+  <p style="color:#485b5d;font-size:13px;line-height:1.6;">
+    • Негізгі файл: <code>data/{{ access_info.active_file }}</code> (<code>data/Database111.accdb</code> және <code>data/ARM_Secretary.accdb</code> жоба қалтасында орналасқан).<br>
+    • <code>sync_access.ps1</code> (Windows ADODB / ACE OLEDB) арқылы сайттағы барлық өзгерістер автоматты түрде <code>.accdb</code> ішіне жазылады (C++ Build Tools қажет емес).<br>
+    • Access-те қосылған жазбаларды сайтқа шығару үшін <strong>«MS Access → Сайтқа жүктеу»</strong> батырмасын басыңыз.
+  </p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+    <form method="post">
+      <input type="hidden" name="direction" value="to_access">
+      <button type="submit" class="btn btn-teal">Сайт → MS Access синхрондау</button>
+    </form>
+    <form method="post">
+      <input type="hidden" name="direction" value="from_access">
+      <button type="submit" class="btn btn-sage">MS Access → Сайтқа жүктеу</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import export_buttons %}
+{% block content %}
+<div class="surface">
+  <div class="surface-head">
+    <h2>Пәндер кестесі</h2>
+    {{ export_buttons('pander') }}
+  </div>
+  <div class="entry-drawer">
+    <form method="post" class="form-row">
+      <input type="hidden" name="action" value="add">
+      <div class="f-box"><label>Кафедра</label><select name="kafedra_id">{% for d in deps %}<option value="{{ d.id }}">{{ d.atauy }}</option>{% endfor %}</select></div>
+      <div class="f-box"><label>Пән коды</label><input type="text" name="kody" required placeholder="IS-402"></div>
+      <div class="f-box" style="grid-column:span 2;"><label>Пән атауы</label><input type="text" name="atauy" required></div>
+      <div class="f-box"><label>Кредит</label><input type="number" name="kredit" value="5" min="1"></div>
+      <div class="f-box"><label>Семестр</label><input type="number" name="semestr" value="1" min="1" max="8"></div>
+      <div><button type="submit" class="btn btn-teal">+ Қосу</button></div>
+    </form>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Код</th><th>Пән атауы</th><th>Кафедра</th><th>Кредит / Семестр</th><th>Әрекет</th></tr></thead>
+      <tbody>
+        {% for s in subs %}
+        <tr>
+          <td>{{ s.id }}</td><td><strong>{{ s.kody }}</strong></td><td>{{ s.atauy }}</td><td>{{ s.kafedra_aty or "—" }}</td><td>{{ s.kredit }} кр • {{ s.semestr }} сем</td>
+          <td><form method="post"><input type="hidden" name="action" value="delete"><input type="hidden" name="sub_id" value="{{ s.id }}"><button type="submit" class="btn btn-soft btn-sm">Өшіру</button></form></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

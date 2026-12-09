@@ -1,0 +1,67 @@
+[
+  {
+    "id": 1,
+    "material_id": 1,
+    "pan_id": 1,
+    "zhauapty_id": 1,
+    "kuzen_atauy": "Силлабус — Жүйелік талдау және шешім қабылдау",
+    "azirleu_bastau": "2026-08-15",
+    "azirleu_ayaqtalu": "2026-08-25",
+    "kafedra_bekitu_merzim": "2026-08-29",
+    "fakultet_bekitu_merzim": "2026-09-02",
+    "fakt_bekitilgen_kuni": "2026-08-28",
+    "bekitu_kuii": "Бекітілді"
+  },
+  {
+    "id": 2,
+    "material_id": 2,
+    "pan_id": 2,
+    "zhauapty_id": 2,
+    "kuzen_atauy": "Жұмыс бағдарламасы — АЖ жобалау және сәулет",
+    "azirleu_bastau": "2026-08-12",
+    "azirleu_ayaqtalu": "2026-08-24",
+    "kafedra_bekitu_merzim": "2026-08-28",
+    "fakultet_bekitu_merzim": "2026-09-01",
+    "fakt_bekitilgen_kuni": "2026-08-27",
+    "bekitu_kuii": "Бекітілді"
+  },
+  {
+    "id": 3,
+    "material_id": 3,
+    "pan_id": 3,
+    "zhauapty_id": 1,
+    "kuzen_atauy": "Оқу құралы — ДББЖ (MS Access / SQL)",
+    "azirleu_bastau": "2026-09-18",
+    "azirleu_ayaqtalu": "2026-12-06",
+    "kafedra_bekitu_merzim": "2026-12-14",
+    "fakultet_bekitu_merzim": "2026-12-21",
+    "fakt_bekitilgen_kuni": "",
+    "bekitu_kuii": "Бекітілуде"
+  },
+  {
+    "id": 4,
+    "material_id": 4,
+    "pan_id": 4,
+    "zhauapty_id": 3,
+    "kuzen_atauy": "Әдістемелік нұсқаулық — Компьютерлік желілер",
+    "azirleu_bastau": "2026-10-05",
+    "azirleu_ayaqtalu": "2026-12-16",
+    "kafedra_bekitu_merzim": "2026-12-22",
+    "fakultet_bekitu_merzim": "2026-12-28",
+    "fakt_bekitilgen_kuni": "",
+    "bekitu_kuii": "Мерзімі жақындады"
+  },
+  {
+    "id": 5,
+    "material_id": 5,
+    "pan_id": 5,
+    "zhauapty_id": 4,
+    "kuzen_atauy": "Силлабус — Мобильді қосымшалар",
+    "azirleu_bastau": "2026-11-12",
+    "azirleu_ayaqtalu": "2026-12-19",
+    "kafedra_bekitu_merzim": "2026-12-24",
+    "fakultet_bekitu_merzim": "2026-12-30",
+    "fakt_bekitilgen_kuni": "",
+    "bekitu_kuii": "Мерзімі жақындады"
+  }
+]

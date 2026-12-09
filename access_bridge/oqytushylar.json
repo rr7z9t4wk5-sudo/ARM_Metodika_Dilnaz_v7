@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "kafedra_id": 1,
+    "aty_zhoni": "Амангельдиева Дильназ",
+    "lauazymy": "Әдістемелік жұмысқа жауапты / Оқытушы",
+    "gylymi_darezhe": "Ақпараттық жүйелер магистрі",
+    "email": "d.amangeldieva@aiu.edu.kz",
+    "zhukteme_sagat": 640
+  },
+  {
+    "id": 2,
+    "kafedra_id": 1,
+    "aty_zhoni": "Қасымов Ерлан Талғатұлы",
+    "lauazymy": "Қауымдастырылған профессор",
+    "gylymi_darezhe": "Техника ғылымдарының кандидаты",
+    "email": "e.kasymov@aiu.edu.kz",
+    "zhukteme_sagat": 720
+  },
+  {
+    "id": 3,
+    "kafedra_id": 1,
+    "aty_zhoni": "Нұрланова Әсел Маратқызы",
+    "lauazymy": "Ассистент-профессор",
+    "gylymi_darezhe": "PhD докторы",
+    "email": "a.nurlanova@aiu.edu.kz",
+    "zhukteme_sagat": 610
+  },
+  {
+    "id": 4,
+    "kafedra_id": 2,
+    "aty_zhoni": "Төлегенов Дәурен Серікұлы",
+    "lauazymy": "Оқытушы",
+    "gylymi_darezhe": "Магистр",
+    "email": "d.tolegenov@aiu.edu.kz",
+    "zhukteme_sagat": 560
+  },
+  {
+    "id": 5,
+    "kafedra_id": 2,
+    "aty_zhoni": "Оспанова Мадина Қайратқызы",
+    "lauazymy": "Аға оқытушы",
+    "gylymi_darezhe": "Магистр",
+    "email": "m.ospanova@aiu.edu.kz",
+    "zhukteme_sagat": 600
+  }
+]

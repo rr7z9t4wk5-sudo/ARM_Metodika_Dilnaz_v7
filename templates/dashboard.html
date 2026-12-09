@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% from "_macros.html" import export_buttons %}
+{% block content %}
+<div class="hero-card">
+  <div>
+    <h1>Қайырлы күн, Амангельдиева Дильназ!</h1>
+    <p>Кафедраның әдістемелік қызметін жоспарлау, оқу-әдістемелік материалдар мен бекіту мерзімдерін бақылау панелі</p>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="btn btn-sage" href="{{ url_for('ai_assistant') }}">ИИ Ассистент</a>
+    <a class="btn btn-soft" href="{{ url_for('access_sync') }}">MS Access</a>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-tile">
+    <div class="stat-label">Оқытушылар мен мамандар</div>
+    <div class="stat-num">{{ stats.preps_count }}</div>
+    <div style="font-size:11.5px;color:#485b5d;">Жүктеме жазбалары: {{ stats.loads_count }}</div>
+  </div>
+  <div class="stat-tile sage">
+    <div class="stat-label">ОӘМ, құралдар, силлабустар</div>
+    <div class="stat-num">{{ stats.materials_count }}</div>
+    <div style="font-size:11.5px;color:#485b5d;">Бекітілгені: {{ stats.approved_mats }} • Жұмыста: {{ stats.in_review_mats + stats.draft_mats }}</div>
+  </div>
+  <div class="stat-tile ochre">
+    <div class="stat-label">Әдістемелік жоспар іс-шаралары</div>
+    <div class="stat-num">{{ stats.plans_count }}</div>
+    <div style="font-size:11.5px;color:#485b5d;">Орташа орындалуы: {{ stats.avg_plan_pct }}%</div>
+  </div>
+  <div class="stat-tile crimson">
+    <div class="stat-label">Әзірлеу және бекіту мерзімдері</div>
+    <div class="stat-num">{{ stats.deadlines_count }}</div>
+    <div style="font-size:11.5px;color:#485b5d;">Кафедра және факультет бақылауы</div>
+  </div>
+</div>
+
+<!-- Analytics + Interactive Calendar Row -->
+<div class="dash-split">
+  <div class="surface">
+    <div class="surface-head">
+      <h2>Әдістемелік аналитика және жүктеме статистикасы</h2>
+      <span class="pill pill-teal">2026–2027 оқу жылы</span>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-label"><span>Бекітілген ОӘМ (Силлабус / Бағдарлама)</span><span>{{ stats.approved_mats }} құжат ({{ stats.approved_pct }}%)</span></div>
+      <div class="bar-track"><div class="bar-fill sage" style="width:{{ stats.approved_pct }}%;"></div></div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-label"><span>Кафедра / факультет бекітуінде</span><span>{{ stats.in_review_mats }} құжат ({{ stats.review_pct }}%)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:{{ stats.review_pct }}%;"></div></div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-label"><span>Әзірлену сатысындағы материалдар</span><span>{{ stats.draft_mats }} құжат ({{ stats.draft_pct }}%)</span></div>
+      <div class="bar-track"><div class="bar-fill ochre" style="width:{{ stats.draft_pct }}%;"></div></div>
+    </div>
+
+    <div style="border-top:1px solid var(--border-hair);margin:14px 0;padding-top:12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--ink-secondary);margin-bottom:8px;">Сағат жүктемесінің құрылымы:</div>
+      <div class="metric-row">
+        <div class="metric-label"><span>Дәріс сағаттары</span><span>{{ stats.total_dars }} сағ ({{ stats.dars_pct }}%)</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:{{ stats.dars_pct }}%;"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-label"><span>Практикалық сабақтар</span><span>{{ stats.total_prakt }} сағ ({{ stats.prakt_pct }}%)</span></div>
+        <div class="bar-track"><div class="bar-fill sage" style="width:{{ stats.prakt_pct }}%;"></div></div>
+      </div>
+      <div class="metric-row" style="margin-bottom:0;">
+        <div class="metric-label"><span>Зертханалық жұмыстар</span><span>{{ stats.total_lab }} сағ ({{ stats.lab_pct }}%)</span></div>
+        <div class="bar-track"><div class="bar-fill ochre" style="width:{{ stats.lab_pct }}%;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="surface">
+    <div class="surface-head">
+      <h2>Күнтізбе — {{ cal.month_name }} {{ cal.year }}</h2>
+      <div style="display:flex;gap:4px;">
+        {% set prev_m = 12 if cal.month == 1 else cal.month - 1 %}
+        {% set prev_y = cal.year - 1 if cal.month == 1 else cal.year %}
+        {% set next_m = 1 if cal.month == 12 else cal.month + 1 %}
+        {% set next_y = cal.year + 1 if cal.month == 12 else cal.year %}
+        <a class="btn-exp" href="{{ url_for('dashboard', year=prev_y, month=prev_m) }}">←</a>
+        <a class="btn-exp" href="{{ url_for('dashboard', year=next_y, month=next_m) }}">→</a>
+      </div>
+    </div>
+
+    <table class="cal-table">
+      <thead>
+        <tr><th>Дс</th><th>Сс</th><th>Ср</th><th>Бс</th><th>Жм</th><th>Сб</th><th>Жс</th></tr>
+      </thead>
+      <tbody>
+        {% for week in cal.weeks %}
+        <tr>
+          {% for day in week %}
+            {% if day == 0 %}
+              <td style="background:#fafcfb;"></td>
+            {% else %}
+              {% set day_ev = cal.events_by_day.get(day, []) %}
+              <td class="{% if day == today_day %}cal-today{% endif %}" title="{% for e in day_ev %}{{ e.title }}&#10;{% endfor %}">
+                <div>{{ day }}</div>
+                <div>
+                  {% for e in day_ev %}
+                    <span class="{% if e.type == 'plan' %}cal-dot-plan{% else %}cal-dot-dl{% endif %}"></span>
+                  {% endfor %}
+                </div>
+              </td>
+            {% endif %}
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div style="margin-top:10px;font-size:11.5px;color:var(--ink-secondary);display:flex;gap:14px;">
+      <span><span class="cal-dot-plan"></span> Жоспар іс-шарасы</span>
+      <span><span class="cal-dot-dl"></span> Бекіту мерзімі</span>
+    </div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="surface">
+    <div class="surface-head">
+      <h2>Жақында қосылған ОӘМ, құралдар мен силлабустар</h2>
+      <a class="more-link" href="{{ url_for('materials') }}">Барлығы →</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Құжат / Материал</th><th>Пән</th><th>Күйі</th></tr></thead>
+        <tbody>
+          {% for m in materials[:4] %}
+          <tr>
+            <td><strong>{{ m.atauy }}</strong><br><span style="font-size:11.5px;color:#75888a;">{{ m.material_turi }} • {{ m.avtor_aty or "—" }}</span></td>
+            <td>{{ m.pan_aty or "—" }}</td>
+            <td><span class="pill {% if m.martebesi == 'Бекітілді' %}pill-ok{% else %}pill-teal{% endif %}">{{ m.martebesi }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="surface">
+    <div class="surface-head">
+      <h2>Әзірлеу және бекіту мерзімдері</h2>
+      <a class="more-link" href="{{ url_for('deadlines') }}">Барлығы →</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Құжат</th><th>Кафедра мерзімі</th><th>Күйі</th></tr></thead>
+        <tbody>
+          {% for d in deadlines[:4] %}
+          <tr>
+            <td><strong>{{ d.kuzen_atauy }}</strong><br><span style="font-size:11.5px;color:#75888a;">Әзірлеу: {{ d.azirleu_bastau }} — {{ d.azirleu_ayaqtalu }}</span></td>
+            <td>{{ d.kafedra_bekitu_merzim }}</td>
+            <td><span class="pill {% if d.bekitu_kuii == 'Бекітілді' %}pill-ok{% elif d.bekitu_kuii == 'Бекітілуде' %}pill-teal{% else %}pill-ochre{% endif %}">{{ d.bekitu_kuii }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="surface">
+  <div class="surface-head">
+    <h2>Әдістемелік қызметті жоспарлау</h2>
+    {{ export_buttons('metod_zhospar') }}
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Іс-шара</th><th>Жауапты</th><th>Мерзімі</th><th>Орындалуы</th><th>Мәртебесі</th></tr></thead>
+      <tbody>
+        {% for p in plans %}
+        <tr>
+          <td><strong>{{ p.is_shara_aty }}</strong></td>
+          <td>{{ p.zhauapty_aty or "—" }}</td>
+          <td>{{ p.kuzen_merzim }}</td>
+          <td><strong>{{ p.oryndalu_paiyz }}%</strong></td>
+          <td><span class="pill {% if p.martebesi == 'Бекітілді' %}pill-ok{% else %}pill-teal{% endif %}">{{ p.martebesi }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

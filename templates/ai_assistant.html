@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="surface">
+  <div class="surface-head"><h2>ИИ Ассистент — Әдістемелік жұмыс көмекшісі</h2></div>
+  <div class="chat-stack">
+    {% for item in history %}
+      <div class="chat-msg {% if item.role == 'assistant' %}chat-bot{% else %}chat-me{% endif %}">
+        <strong>{{ "ИИ Ассистент" if item.role == 'assistant' else "Амангельдиева Дильназ" }}:</strong><br>
+        {{ item.text }}
+      </div>
+    {% endfor %}
+  </div>
+  <form method="post" style="display:flex;gap:10px;">
+    <input type="text" name="message" required placeholder="Мысалы: Бекіту мерзімдерін көрсет немесе силлабустар туралы айт..." style="flex:1;padding:9px 12px;border:1px solid var(--border-hair);border-radius:8px;font-family:inherit;">
+    <button type="submit" class="btn btn-teal">Жіберу</button>
+  </form>
+</div>
+{% endblock %}

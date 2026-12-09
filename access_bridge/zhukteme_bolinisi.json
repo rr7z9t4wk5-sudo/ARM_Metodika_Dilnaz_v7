@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "oqytushy_id": 1,
+    "pan_id": 1,
+    "oku_zhyly": "2026-2027",
+    "top_sany": 2,
+    "dars_sagat": 30,
+    "praktika_sagat": 30,
+    "zerthana_sagat": 30,
+    "zhukteme_turi": "Негізгі"
+  },
+  {
+    "id": 2,
+    "oqytushy_id": 1,
+    "pan_id": 3,
+    "oku_zhyly": "2026-2027",
+    "top_sany": 2,
+    "dars_sagat": 15,
+    "praktika_sagat": 15,
+    "zerthana_sagat": 45,
+    "zhukteme_turi": "Негізгі"
+  },
+  {
+    "id": 3,
+    "oqytushy_id": 2,
+    "pan_id": 2,
+    "oku_zhyly": "2026-2027",
+    "top_sany": 2,
+    "dars_sagat": 30,
+    "praktika_sagat": 30,
+    "zerthana_sagat": 15,
+    "zhukteme_turi": "Негізгі"
+  },
+  {
+    "id": 4,
+    "oqytushy_id": 3,
+    "pan_id": 4,
+    "oku_zhyly": "2026-2027",
+    "top_sany": 2,
+    "dars_sagat": 30,
+    "praktika_sagat": 15,
+    "zerthana_sagat": 30,
+    "zhukteme_turi": "Негізгі"
+  },
+  {
+    "id": 5,
+    "oqytushy_id": 4,
+    "pan_id": 5,
+    "oku_zhyly": "2026-2027",
+    "top_sany": 1,
+    "dars_sagat": 15,
+    "praktika_sagat": 15,
+    "zerthana_sagat": 30,
+    "zhukteme_turi": "Қосымша"
+  }
+]

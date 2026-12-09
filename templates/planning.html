@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_macros.html" import export_buttons %}
+{% block content %}
+<div class="surface">
+  <div class="surface-head">
+    <h2>Әдістемелік жоспар кестесі</h2>
+    {{ export_buttons('metod_zhospar') }}
+  </div>
+  <div class="entry-drawer">
+    <form method="post" class="form-row">
+      <input type="hidden" name="action" value="add">
+      <div class="f-box" style="grid-column:span 2;"><label>Іс-шара атауы</label><input type="text" name="is_shara_aty" required></div>
+      <div class="f-box"><label>Бағыты</label><select name="bagyty"><option>Оқу-әдістемелік қамтамасыз ету</option><option>Жоспарлау және үйлестіру</option><option>Әдістемелік басылымдар</option><option>Сапаны бақылау және аудит</option></select></div>
+      <div class="f-box"><label>Кафедра</label><select name="kafedra_id">{% for k in kafedralar %}<option value="{{ k.id }}">{{ k.atauy }}</option>{% endfor %}</select></div>
+      <div class="f-box"><label>Жауапты</label><select name="zhauapty_id">{% for pr in preps %}<option value="{{ pr.id }}">{{ pr.aty_zhoni }}</option>{% endfor %}</select></div>
+      <div class="f-box"><label>Пән</label><select name="pan_id">{% for s in subjects %}<option value="{{ s.id }}">{{ s.atauy }}</option>{% endfor %}</select></div>
+      <div class="f-box"><label>Мерзімі</label><input type="date" name="kuzen_merzim" value="2026-12-28" required></div>
+      <div class="f-box"><label>Орындалуы (%)</label><input type="number" name="oryndalu_paiyz" min="0" max="100" value="0"></div>
+      <div class="f-box"><label>Мәртебесі</label><select name="martebesi"><option>Жоспарда</option><option>Орындалуда</option><option>Бекітілді</option></select></div>
+      <div><button type="submit" class="btn btn-teal">+ Қосу</button></div>
+    </form>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Іс-шара</th><th>Кафедра / Пән</th><th>Жауапты</th><th>Мерзімі</th><th>%</th><th>Әрекет</th></tr></thead>
+      <tbody>
+        {% for p in plans %}
+        <tr>
+          <td>{{ p.id }}</td>
+          <td><strong>{{ p.is_shara_aty }}</strong><br><span style="font-size:11.5px;color:#75888a;">{{ p.bagyty }} • {{ p.martebesi }}</span></td>
+          <td>{{ p.kafedra_aty or "—" }}<br><span style="font-size:11.5px;color:#75888a;">{{ p.pan_aty or "—" }}</span></td>
+          <td>{{ p.zhauapty_aty or "—" }}</td>
+          <td>{{ p.kuzen_merzim }}</td>
+          <td><strong>{{ p.oryndalu_paiyz }}%</strong></td>
+          <td>
+            <form method="post" style="display:inline-flex;gap:4px;">
+              <input type="hidden" name="action" value="update"><input type="hidden" name="plan_id" value="{{ p.id }}">
+              <input type="number" name="oryndalu_paiyz" value="{{ p.oryndalu_paiyz }}" min="0" max="100" style="width:56px;padding:4px;">
+              <select name="martebesi" style="padding:4px;"><option {% if p.martebesi == 'Жоспарда' %}selected{% endif %}>Жоспарда</option><option {% if p.martebesi == 'Орындалуда' %}selected{% endif %}>Орындалуда</option><option {% if p.martebesi == 'Бекітілді' %}selected{% endif %}>Бекітілді</option></select>
+              <button type="submit" class="btn btn-sage btn-sm">Сақтау</button>
+            </form>
+            <form method="post" style="display:inline;"><input type="hidden" name="action" value="delete"><input type="hidden" name="plan_id" value="{{ p.id }}"><button type="submit" class="btn btn-soft btn-sm">Өшіру</button></form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

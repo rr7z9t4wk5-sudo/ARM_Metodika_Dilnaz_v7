@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_macros.html" import export_buttons %}
+{% block content %}
+<div class="surface">
+  <div class="surface-head">
+    <h2>Жүктеме бөлінісі (Оқытушы + Пән)</h2>
+    {{ export_buttons('zhukteme_bolinisi') }}
+  </div>
+  <div class="entry-drawer">
+    <form method="post" class="form-row">
+      <input type="hidden" name="action" value="add">
+      <div class="f-box"><label>Оқытушы</label><select name="oqytushy_id">{% for pr in preps %}<option value="{{ pr.id }}">{{ pr.aty_zhoni }}</option>{% endfor %}</select></div>
+      <div class="f-box"><label>Пән</label><select name="pan_id">{% for s in subs %}<option value="{{ s.id }}">{{ s.kody }} — {{ s.atauy }}</option>{% endfor %}</select></div>
+      <div class="f-box"><label>Оқу жылы</label><input type="text" name="oku_zhyly" value="2026-2027"></div>
+      <div class="f-box"><label>Топ саны</label><input type="number" name="top_sany" value="2" min="1"></div>
+      <div class="f-box"><label>Дәріс (сағ)</label><input type="number" name="dars_sagat" value="30" min="0"></div>
+      <div class="f-box"><label>Практика (сағ)</label><input type="number" name="praktika_sagat" value="30" min="0"></div>
+      <div class="f-box"><label>Зертхана (сағ)</label><input type="number" name="zerthana_sagat" value="30" min="0"></div>
+      <div><button type="submit" class="btn btn-teal">+ Қосу</button></div>
+    </form>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Оқытушы</th><th>Пән</th><th>Оқу жылы</th><th>Топ</th><th>Сағаттар (Д/П/З)</th><th>Әрекет</th></tr></thead>
+      <tbody>
+        {% for l in loads %}
+        <tr>
+          <td>{{ l.id }}</td><td><strong>{{ l.oqytushy_aty }}</strong></td><td>{{ l.pan_kody }} — {{ l.pan_aty }}</td><td>{{ l.oku_zhyly }}</td><td>{{ l.top_sany }}</td><td>{{ l.dars_sagat }} / {{ l.praktika_sagat }} / {{ l.zerthana_sagat }}</td>
+          <td><form method="post"><input type="hidden" name="action" value="delete"><input type="hidden" name="load_id" value="{{ l.id }}"><button type="submit" class="btn btn-soft btn-sm">Өшіру</button></form></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

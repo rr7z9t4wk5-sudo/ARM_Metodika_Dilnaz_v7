@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block login_content %}
+<div class="auth-wrap">
+  <div class="auth-box">
+    <h2 style="margin:0 0 6px;">Әдістемелік жұмыс АЖО</h2>
+    <p style="margin:0 0 16px;color:#485b5d;font-size:13px;">Жауапты: <strong>Амангельдиева Дильназ</strong></p>
+    <form method="post">
+      <div class="f-box" style="margin-bottom:12px;">
+        <label>Логин</label>
+        <input type="text" name="username" value="dilnaz" required>
+      </div>
+      <div class="f-box" style="margin-bottom:14px;">
+        <label>Құпиясөз</label>
+        <input type="password" name="password" value="dilnaz2026" required>
+      </div>
+      <button type="submit" class="btn btn-teal" style="width:100%;justify-content:center;">Кіру</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

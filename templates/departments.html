@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import export_buttons %}
+{% block content %}
+<div class="surface">
+  <div class="surface-head">
+    <h2>Кафедралар кестесі</h2>
+    {{ export_buttons('kafedralar') }}
+  </div>
+  <div class="entry-drawer">
+    <form method="post" class="form-row">
+      <input type="hidden" name="action" value="add">
+      <div class="f-box"><label>Кафедра коды</label><input type="text" name="kody" required placeholder="KAF-AI"></div>
+      <div class="f-box" style="grid-column:span 2;"><label>Кафедра атауы</label><input type="text" name="atauy" required></div>
+      <div class="f-box"><label>Факультет</label><input type="text" name="fakultet" value="Ақпараттық технологиялар және инженерия факультеті" required></div>
+      <div class="f-box"><label>Меңгерушісі</label><input type="text" name="mengerushisi" required></div>
+      <div><button type="submit" class="btn btn-teal">+ Қосу</button></div>
+    </form>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Код</th><th>Кафедра атауы</th><th>Факультет</th><th>Меңгерушісі</th><th>Әрекет</th></tr></thead>
+      <tbody>
+        {% for d in deps %}
+        <tr>
+          <td>{{ d.id }}</td><td><strong>{{ d.kody }}</strong></td><td>{{ d.atauy }}</td><td>{{ d.fakultet }}</td><td>{{ d.mengerushisi }}</td>
+          <td><form method="post"><input type="hidden" name="action" value="delete"><input type="hidden" name="dep_id" value="{{ d.id }}"><button type="submit" class="btn btn-soft btn-sm">Өшіру</button></form></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "_macros.html" import export_buttons %}
+{% block content %}
+<div class="surface">
+  <div class="surface-head">
+    <h2>Оқу-әдістемелік материалдар, құралдар, силлабустар</h2>
+    {{ export_buttons('oku_materialdary') }}
+  </div>
+  <div class="entry-drawer">
+    <form method="post" class="form-row">
+      <input type="hidden" name="action" value="add">
+      <div class="f-box"><label>Түрі</label><select name="material_turi"><option>Силлабус</option><option>Жұмыс бағдарламасы</option><option>Оқу құралы</option><option>Әдістемелік нұсқаулық</option></select></div>
+      <div class="f-box" style="grid-column:span 2;"><label>Атауы</label><input type="text" name="atauy" required></div>
+      <div class="f-box"><label>Пән</label><select name="pan_id">{% for s in subjects %}<option value="{{ s.id }}">{{ s.kody }} — {{ s.atauy }}</option>{% endfor %}</select></div>
+      <div class="f-box"><label>Автор</label><select name="avtor_id">{% for pr in preps %}<option value="{{ pr.id }}">{{ pr.aty_zhoni }}</option>{% endfor %}</select></div>
+      <div class="f-box"><label>Тілі</label><select name="til_kuzeni"><option>Қазақша</option><option>Орысша</option><option>Ағылшынша</option></select></div>
+      <div class="f-box"><label>Бет саны</label><input type="number" name="kolemi_bet" value="24" min="1"></div>
+      <div class="f-box"><label>Тіркеу №</label><input type="text" name="kuzat_nomeri" placeholder="КАФ-2026-..."></div>
+      <div class="f-box"><label>Мәртебесі</label><select name="martebesi"><option>Әзірленуде</option><option>Бекітілуде</option><option>Бекітілді</option></select></div>
+      <div><button type="submit" class="btn btn-teal">+ Тіркеу</button></div>
+    </form>
+  </div>
+  <form method="get" style="margin-bottom:12px;display:flex;gap:8px;">
+    <select name="type" style="padding:7px;border-radius:8px;border:1px solid var(--border-hair);">
+      {% for t in ["Барлығы", "Силлабус", "Жұмыс бағдарламасы", "Оқу құралы", "Әдістемелік нұсқаулық"] %}<option {% if mat_type == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+    </select>
+    <button type="submit" class="btn btn-soft btn-sm">Сүзу</button>
+  </form>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Түрі</th><th>Атауы</th><th>Пән</th><th>Автор</th><th>Көлемі</th><th>Мәртебесі</th><th>Әрекет</th></tr></thead>
+      <tbody>
+        {% for m in materials %}
+        <tr>
+          <td><span class="pill pill-ochre">{{ m.material_turi }}</span></td>
+          <td><strong>{{ m.atauy }}</strong> ({{ m.kuzat_nomeri }})</td>
+          <td>{{ m.pan_aty or "—" }}</td>
+          <td>{{ m.avtor_aty or "—" }}</td>
+          <td>{{ m.til_kuzeni }} • {{ m.kolemi_bet }} бет</td>
+          <td><span class="pill {% if m.martebesi == 'Бекітілді' %}pill-ok{% else %}pill-teal{% endif %}">{{ m.martebesi }}</span></td>
+          <td>
+            <form method="post" style="display:inline-flex;gap:4px;">
+              <input type="hidden" name="action" value="status"><input type="hidden" name="mat_id" value="{{ m.id }}">
+              <select name="martebesi" style="padding:4px;"><option {% if m.martebesi == 'Әзірленуде' %}selected{% endif %}>Әзірленуде</option><option {% if m.martebesi == 'Бекітілуде' %}selected{% endif %}>Бекітілуде</option><option {% if m.martebesi == 'Бекітілді' %}selected{% endif %}>Бекітілді</option></select>
+              <button type="submit" class="btn btn-sage btn-sm">Өзгерту</button>
+            </form>
+            <form method="post" style="display:inline;"><input type="hidden" name="action" value="delete"><input type="hidden" name="mat_id" value="{{ m.id }}"><button type="submit" class="btn btn-soft btn-sm">Өшіру</button></form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
